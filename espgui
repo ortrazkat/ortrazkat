@@ -1,0 +1,79 @@
+task.wait(2)
+
+local player = game.Players.LocalPlayer
+local pgui = player.PlayerGui
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = pgui
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0.00, 100.00, 0.00, 100.00)
+Frame.BorderColor3 = Color3.new(0.00, 0.00, 0.00)
+Frame.Position = UDim2.new(0.13, -71.00, 0.10, -20.00)
+Frame.BorderSizePixel = 0
+Frame.BackgroundColor3 = Color3.new(0.58, 0.58, 0.58)
+Frame.Parent = ScreenGui
+
+local TextButton = Instance.new("TextButton")
+TextButton.BorderSizePixel = 0
+TextButton.BackgroundColor3 = Color3.new(1.00, 1.00, 1.00)
+TextButton.FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+TextButton.TextSize = 14
+TextButton.Size = UDim2.new(0.00, 50.00, 0.00, 50.00)
+TextButton.TextColor3 = Color3.new(0.00, 0.00, 0.00)
+TextButton.BorderColor3 = Color3.new(0.00, 0.00, 0.00)
+TextButton.Text = "Toggle"
+TextButton.Position = UDim2.new(0.50, 0.00, 0.50, 0.00)
+TextButton.Parent = Frame
+
+local TextLabel = Instance.new("TextLabel")
+TextLabel.TextWrapped = true
+TextLabel.BorderSizePixel = 0
+TextLabel.TextScaled = true
+TextLabel.BackgroundColor3 = Color3.new(1.00, 1.00, 1.00)
+TextLabel.FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+TextLabel.TextSize = 14
+TextLabel.Size = UDim2.new(0.00, 100.00, 0.00, 50.00)
+TextLabel.BorderColor3 = Color3.new(0.00, 0.00, 0.00)
+TextLabel.Text = "CREATED BY 091FUNFY"
+TextLabel.TextColor3 = Color3.new(0.00, 0.00, 0.00)
+TextLabel.Parent = Frame
+
+local UIDragDetector = Instance.new("UIDragDetector")
+UIDragDetector.Parent = Frame
+
+toggle = true
+-- Idk, just local this some aaahhh illegal but fun!!11!!!!!1
+task.spawn(function()
+	while task.wait(1) do
+		if toggle then
+			for i, v in pairs(workspace:GetChildren()) do
+				if v:IsA("Model") and v:FindFirstChild("Humanoid") then
+					for i, v in pairs(v:GetChildren()) do
+						if v:IsA("Highlight") then
+							v:Destroy()
+						end
+					end
+					local highlight = Instance.new("Highlight")
+					highlight.Parent = v
+					highlight.FillTransparency = 1
+				end
+			end
+		else
+			for i, v in pairs(workspace:GetChildren()) do
+				if v:IsA("Model") and v:FindFirstChild("Humanoid") then
+					for i, v in pairs(v:GetChildren()) do
+						if v:IsA("Highlight") then
+							v:Destroy()
+						end
+					end
+				end
+			end
+		end
+	end
+end)
+
+TextButton.Activated:Connect(function(inputObject: InputObject, clickCount: number) 
+	toggle = not toggle
+end)
